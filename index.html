@@ -1,0 +1,479 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  BrainCircuit, 
+  Menu, 
+  X, 
+  ArrowRight, 
+  Sparkles, 
+  CheckCircle2, 
+  Target, 
+  Lightbulb, 
+  BarChart3, 
+  BookOpen, 
+  Search, 
+  Terminal, 
+  Bot, 
+  FileText, 
+  PieChart, 
+  Palette, 
+  MonitorPlay, 
+  CalendarClock, 
+  Award, 
+  Check, 
+  Github, 
+  Smartphone, 
+  Globe, 
+  Share2,
+  MapPin, // Added for Location
+  Users,   // Added for Participants
+  Banknote, // Added for Price
+  User, // Added for Bio
+  GraduationCap // Added for Bio
+} from 'lucide-react';
+
+// Estilos globais injetados
+const globalStyles = `
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+  
+  body { font-family: 'Inter', sans-serif; }
+  
+  .gradient-text {
+      background: linear-gradient(to right, #2563eb, #9333ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+  }
+  .animate-fade-in {
+      animation: fadeIn 0.8s ease-out;
+  }
+  @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+  }
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #f1f1f1; }
+  ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #555; }
+`;
+
+// Componente de Ícone Helper (Adaptado para Lucide-React importado)
+const Icon = ({ icon: IconComponent, size = 24, color = "currentColor", className="" }) => {
+    if (!IconComponent) return null;
+    return <IconComponent size={size} color={color} className={className} />;
+};
+
+// Componente Principal
+const App = () => {
+    const [activeSection, setActiveSection] = useState('intro');
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+    const sections = [
+        { id: 'intro', label: 'Visão Estratégica' },
+        { id: 'solution', label: 'Solução' },
+        { id: 'workshop', label: 'Workshop NoCode' },
+        { id: 'methodology', label: 'Metodologia' },
+        { id: 'tech', label: 'Distribuição (GitHub)' }
+    ];
+
+    const scrollTo = (id) => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+            setActiveSection(id);
+            setMobileMenuOpen(false);
+        }
+    };
+
+    return (
+        <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 font-sans">
+            <style>{globalStyles}</style>
+            
+            {/* Navigation */}
+            <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50 border-b border-slate-200">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="flex justify-between items-center h-16">
+                        <div className="flex items-center gap-2 cursor-pointer" onClick={() => scrollTo('intro')}>
+                            <div className="bg-blue-600 p-2 rounded-lg text-white">
+                                <BrainCircuit size={24} color="white" />
+                            </div>
+                            <span className="font-bold text-xl tracking-tight text-slate-900">AI Strategy</span>
+                        </div>
+                        
+                        {/* Desktop Menu */}
+                        <div className="hidden md:flex space-x-8">
+                            {sections.map((item) => (
+                                <button
+                                    key={item.id}
+                                    onClick={() => scrollTo(item.id)}
+                                    className={`text-sm font-medium transition-colors ${
+                                        activeSection === item.id 
+                                        ? 'text-blue-600 border-b-2 border-blue-600' 
+                                        : 'text-slate-500 hover:text-slate-900'
+                                    }`}
+                                >
+                                    {item.label}
+                                </button>
+                            ))}
+                        </div>
+
+                        {/* Mobile Menu Button */}
+                        <div className="md:hidden">
+                            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-slate-600">
+                                {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Mobile Menu Dropdown */}
+                {mobileMenuOpen && (
+                    <div className="md:hidden bg-white border-t border-slate-100 absolute w-full pb-4 shadow-lg">
+                        {sections.map((item) => (
+                            <button
+                                key={item.id}
+                                onClick={() => scrollTo(item.id)}
+                                className="block w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 hover:text-blue-600 font-medium"
+                            >
+                                {item.label}
+                            </button>
+                        ))}
+                    </div>
+                )}
+            </nav>
+
+            {/* Main Content */}
+            <main className="flex-grow pt-16">
+                
+                {/* Hero Section */}
+                <section id="intro" className="relative bg-slate-900 text-white py-20 px-4 overflow-hidden">
+                    <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                    <div className="max-w-4xl mx-auto text-center relative z-10 animate-fade-in">
+                        <span className="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 text-sm font-semibold mb-4 border border-blue-500/30">
+                            Proposta de Capacitação Executiva
+                        </span>
+                        <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                            Solução IA NoCode para <br/><span className="text-blue-400">Gestão Empresarial</span>
+                        </h1>
+                        <p className="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                            A IA transcendeu a tendência tecnológica. Capacite suas equipes de Tecnologia e Marketing com ferramentas ágeis (NoCode) para liderar a transformação digital.
+                        </p>
+                        <div className="flex flex-col sm:flex-row justify-center gap-4">
+                            <button onClick={() => scrollTo('solution')} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition-all shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2">
+                                Ver Solução Completa <ArrowRight size={18} />
+                            </button>
+                            <button onClick={() => scrollTo('workshop')} className="bg-transparent border border-white/30 hover:bg-white/10 text-white font-semibold py-3 px-8 rounded-full transition-all flex items-center justify-center gap-2">
+                                <Sparkles size={18} /> Ferramentas Práticas
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Bio Section (Minicurrículo) */}
+                <section className="py-16 bg-white border-b border-slate-100">
+                    <div className="max-w-4xl mx-auto px-4">
+                        <div className="flex flex-col md:flex-row gap-8 items-start">
+                            <div className="w-full md:w-auto flex justify-center">
+                                <img 
+                                    src="https://i.postimg.cc/yYZ126wN/Imagem2.png" 
+                                    alt="Foto do Especialista"
+                                    className="w-32 h-32 rounded-full border-4 border-slate-50 shadow-inner object-cover"
+                                />
+                            </div>
+                            <div className="w-full flex-1">
+                                <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                                    <GraduationCap className="text-blue-600" /> Sobre o Especialista
+                                </h2>
+                                <div className="space-y-4">
+                                    {[
+                                        "Graduado em Publicidade e Marketing pela Faculdade Objetivo.",
+                                        "Especialista em Big Data, Business Intelligence e Foresight Estratégico pela ESPM/SP.",
+                                        "Pesquisador e profissional da indústria com mais de 15 anos de atuação, incluindo 11 anos na Federação das Indústrias do Estado de Goiás (FIEG), passando pelo IEL e SESI, e atualmente no SENAI.",
+                                        "Atua em projetos de transformação digital, inovação e inteligência de dados, com foco em soluções estratégicas para apoiar a indústria e a educação profissional.",
+                                        "Mentor em iniciativas de Foresight Estratégico e Design de Futuros, aplicando métodos para tomada de decisão, visão de longo prazo e construção de estratégias orientadas a dados.",
+                                        "Docente e palestrante em temas ligados a IA NoCode, inovação, automação e planejamento baseado em futuros.",
+                                        "Consultor em projetos que integram tecnologia, educação e estratégia, apoiando empresas e instituições na adoção prática de ferramentas digitais e inteligência artificial."
+                                    ].map((item, idx) => (
+                                        <div key={idx} className="flex gap-3 text-slate-600 text-sm leading-relaxed">
+                                            <div className="mt-1 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+                                            <span>{item}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* The Problem / Context */}
+                <section className="py-16 bg-white">
+                    <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h2 className="text-3xl font-bold text-slate-900 mb-6">Por que agora?</h2>
+                            <p className="text-slate-600 mb-4 leading-relaxed">
+                                Em um cenário de negócios em aceleração, a compreensão profunda de IA aplicada é o que permite destravar novos fluxos de receita e otimizar operações.
+                            </p>
+                            <ul className="space-y-3 mt-6">
+                                {[
+                                    "Redefinição de modelos de negócios",
+                                    "Inovação sustentável e competitividade",
+                                    "Otimização de operações com ferramentas ágeis"
+                                ].map((item, idx) => (
+                                    <li key={idx} className="flex items-center gap-3 text-slate-700">
+                                        <CheckCircle2 className="text-emerald-500" size={20} />
+                                        {item}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div className="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm relative">
+                            <div className="absolute top-0 right-0 -mt-4 -mr-4 bg-yellow-400 text-slate-900 font-bold px-4 py-2 rounded-lg shadow-md rotate-3">
+                                Urgência Estratégica
+                            </div>
+                            <h3 className="text-xl font-semibold mb-4 text-slate-800">Objetivo da Proposta</h3>
+                            <p className="text-slate-600 italic">
+                                "Equipar suas equipes com as competências táticas necessárias para transformar o potencial da IA NoCode em resultados de negócio mensuráveis."
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Solution Section (Renamed) */}
+                <section id="solution" className="py-20 bg-slate-50">
+                    <div className="max-w-7xl mx-auto px-4">
+                        <div className="text-center mb-16">
+                            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">A Solução Proposta</h2>
+                            <p className="text-xl text-slate-500">Programa: Solução IA NoCode para Gestão Empresarial</p>
+                        </div>
+
+                        <div className="grid md:grid-cols-3 gap-8">
+                            {/* Card 1 */}
+                            <div className="bg-white p-8 rounded-xl shadow-md border border-slate-100 hover:shadow-xl transition-shadow">
+                                <div className="bg-blue-100 w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+                                    <Target className="text-blue-600" size={24} />
+                                </div>
+                                <h3 className="text-xl font-bold mb-3">Público-Alvo</h3>
+                                <p className="text-slate-600 text-sm">
+                                    Profissionais de gestão, análise e rotinas administrativas que desejam aumentar a produtividade, modernizar processos e tomar decisões com mais segurança utilizando ferramentas de IA e automações NoCode, sem depender de programação ou suporte técnico especializado.
+                                </p>
+                            </div>
+
+                            {/* Card 2 */}
+                            <div className="bg-white p-8 rounded-xl shadow-md border border-slate-100 hover:shadow-xl transition-shadow">
+                                <div className="bg-purple-100 w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+                                    <Lightbulb className="text-purple-600" size={24} />
+                                </div>
+                                <h3 className="text-xl font-bold mb-3">Objetivo Central</h3>
+                                <p className="text-slate-600 text-sm">
+                                    Capacitar os participantes a aplicar, de forma prática, as ferramentas de IA do Google e soluções NoCode para otimizar tarefas, automatizar fluxos, gerar estudos e apresentações profissionais, e transformar informações em decisões ágeis e assertivas dentro do contexto empresarial.
+                                </p>
+                            </div>
+
+                            {/* Card 3 */}
+                            <div className="bg-white p-8 rounded-xl shadow-md border border-slate-100 hover:shadow-xl transition-shadow">
+                                <div className="bg-emerald-100 w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+                                    <BarChart3 className="text-emerald-600" size={24} />
+                                </div>
+                                <h3 className="text-xl font-bold mb-3">Competências</h3>
+                                <p className="text-slate-600 text-sm">
+                                    Desenvolver habilidades para criar automações simples, extrair insights com IA, produzir materiais executivos de alta qualidade, tomar decisões orientadas por dados, atuar com ética e responsabilidade no uso da tecnologia e liderar iniciativas de inovação e produtividade no ambiente corporativo.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Curriculum Accordion */}
+                        <div className="mt-16 max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <div className="p-6 bg-slate-800 text-white flex justify-between items-center">
+                                <h3 className="text-xl font-semibold">🔥 Estrutura Curricular em 3 Etapas</h3>
+                                <BookOpen size={20} className="text-slate-400" />
+                            </div>
+                            <div className="divide-y divide-slate-100">
+                                {[
+                                    { title: "1. Introdução às Ferramentas de IA do Google", desc: "Apresentação prática do ecossistema Google de IA, explorando o Gemini para geração de conteúdo, análises e automatizações, e o Google NotebookLM para criar estudos guiados, resumos e insights a partir de documentos, PDFs, planilhas e dados reais." },
+                                    { title: "2. Prática Guiada: Produção de Materiais com IA", desc: "Aplicação das ferramentas para criar apresentações profissionais, desenvolver infográficos interativos e transformar dados em narrativas visuais, utilizando fluxos NoCode para agilizar tarefas e otimizar o processo criativo." },
+                                    { title: "3. Construção de Solução Final: Aplicativo Mobile com IA + NoCode", desc: "Desenvolvimento de um aplicativo mobile simples, gerado a partir de prompts no Gemini e montado com ferramentas NoCode integradas ao Google, além de boas práticas para publicação, organização dos arquivos e entrega final." }
+                                ].map((mod, idx) => (
+                                    <div key={idx} className="p-5 hover:bg-slate-50 transition-colors">
+                                        <h4 className="font-semibold text-slate-800 mb-1 flex items-center gap-2">
+                                            {mod.title}
+                                        </h4>
+                                        <p className="text-slate-600 text-sm mt-2">{mod.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* NEW SECTION: WORKSHOP IA NOCODE */}
+                <section id="workshop" className="py-20 bg-gradient-to-br from-indigo-900 to-slate-900 text-white relative overflow-hidden">
+                    {/* Background Elements */}
+                    <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+                    <div className="absolute bottom-0 left-0 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+
+                    <div className="max-w-7xl mx-auto px-4 relative z-10">
+                        <div className="text-center mb-16">
+                            <span className="text-emerald-400 font-bold tracking-wider text-sm uppercase mb-2 block">Módulo Prático</span>
+                            <h2 className="text-3xl md:text-5xl font-bold mb-6">Oficina: IA NoCode na Prática</h2>
+                            <p className="text-indigo-200 max-w-2xl mx-auto text-lg">
+                                Uma camada prática utilizando ferramentas do ecossistema Google e Design para resultados imediatos na gestão.
+                            </p>
+                        </div>
+
+                        <div className="grid md:grid-cols-3 gap-8">
+                            
+                            {/* Tool 1: Gemini Deep Research */}
+                            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:border-emerald-400 transition-colors group">
+                                <div className="flex justify-between items-start mb-4">
+                                    <div className="bg-gradient-to-r from-blue-500 to-cyan-500 p-3 rounded-xl shadow-lg">
+                                        <Search className="text-white" size={24} />
+                                    </div>
+                                    <span className="text-xs font-mono text-emerald-300 border border-emerald-500/30 px-2 py-1 rounded">Estratégia</span>
+                                </div>
+                                <h3 className="text-xl font-bold mb-2">Gemini & DeepResearch</h3>
+                                <p className="text-indigo-200 text-sm mb-6 h-12">Análise de mercado profunda e síntese de dados complexos em segundos.</p>
+                                
+                                <div className="bg-black/30 p-4 rounded-lg border-l-4 border-cyan-500">
+                                    <h4 className="text-sm font-bold text-cyan-400 mb-1 flex items-center gap-2">
+                                        <Terminal size={14} /> Exercício 01
+                                    </h4>
+                                    <p className="text-xs text-slate-300 mb-2 font-semibold">"O Radar de Tendências"</p>
+                                    <p className="text-xs text-slate-400">
+                                        Usar o Gemini para mapear 3 concorrentes diretos, identificar gaps de produto nas reviews de usuários e gerar uma tabela SWOT automática para decisão executiva.
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Tool 2: Google NotebookLM */}
+                            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:border-purple-400 transition-colors group">
+                                <div className="flex justify-between items-start mb-4">
+                                    <div className="bg-gradient-to-r from-orange-500 to-red-500 p-3 rounded-xl shadow-lg">
+                                        <Bot className="text-white" size={24} />
+                                    </div>
+                                    <span className="text-xs font-mono text-purple-300 border border-purple-500/30 px-2 py-1 rounded">Aplicação</span>
+                                </div>
+                                <h3 className="text-xl font-bold mb-2">Google NotebookLM</h3>
+                                <p className="text-indigo-200 text-sm mb-6 h-12">Criação de bases de conhecimento interativas e "Audio Overviews" para equipes.</p>
+                                
+                                <div className="bg-black/30 p-4 rounded-lg border-l-4 border-orange-500">
+                                    <h4 className="text-sm font-bold text-orange-400 mb-1 flex items-center gap-2">
+                                        <FileText size={14} /> Exercício 02
+                                    </h4>
+                                    <p className="text-xs text-slate-300 mb-2 font-semibold">"O Onboarding Inteligente"</p>
+                                    <p className="text-xs text-slate-400">
+                                        Upload de manuais de vendas e cultura da empresa. Criação de um "Mentor de Bolso" (Aplicação de Chat) onde novos funcionários tiram dúvidas instantâneas sobre processos internos.
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Tool 3: Canva + AI */}
+                            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:border-pink-400 transition-colors group">
+                                <div className="flex justify-between items-start mb-4">
+                                    <div className="bg-gradient-to-r from-purple-600 to-pink-500 p-3 rounded-xl shadow-lg">
+                                        <PieChart className="text-white" size={24} />
+                                    </div>
+                                    <span className="text-xs font-mono text-pink-300 border border-pink-500/30 px-2 py-1 rounded">Infográfico</span>
+                                </div>
+                                <h3 className="text-xl font-bold mb-2">Canva + Magic Studio</h3>
+                                <p className="text-indigo-200 text-sm mb-6 h-12">Visualização de dados e criação de apresentações executivas automatizadas.</p>
+                                
+                                <div className="bg-black/30 p-4 rounded-lg border-l-4 border-pink-500">
+                                    <h4 className="text-sm font-bold text-pink-400 mb-1 flex items-center gap-2">
+                                        <Palette size={14} /> Exercício 03
+                                    </h4>
+                                    <p className="text-xs text-slate-300 mb-2 font-semibold">"Storytelling de Dados"</p>
+                                    <p className="text-xs text-slate-400">
+                                        Transformar o relatório de texto gerado no Gemini (Ex. 1) em um Infográfico Visual e uma Apresentação de 5 slides usando a função "Magic Switch" do Canva.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                {/* Methodology & Logistics */}
+                <section id="methodology" className="py-20 bg-white">
+                    <div className="max-w-5xl mx-auto px-4">
+                        <div className="grid md:grid-cols-2 gap-12">
+                            <div>
+                                <h2 className="text-3xl font-bold text-slate-900 mb-6">Logística e Metodologia</h2>
+                                <div className="space-y-6">
+                                    <div className="flex gap-4">
+                                        <div className="bg-blue-100 p-3 h-fit rounded-full">
+                                            <MapPin className="text-blue-600" size={20} />
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold text-slate-800">Local & Modalidade</h4>
+                                            <p className="text-sm text-slate-600">Presencial - SEBRAE e/ou FIEG (Casa da Indústria).</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex gap-4">
+                                        <div className="bg-blue-100 p-3 h-fit rounded-full">
+                                            <CalendarClock className="text-blue-600" size={20} />
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold text-slate-800">Carga Horária</h4>
+                                            <p className="text-sm text-slate-600">4 horas de capacitação (Horário Flexível).</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex gap-4">
+                                        <div className="bg-blue-100 p-3 h-fit rounded-full">
+                                            <Users className="text-blue-600" size={20} />
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold text-slate-800">Participantes</h4>
+                                            <p className="text-sm text-slate-600">Turma exclusiva para até 10 participantes.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="bg-slate-900 text-white rounded-2xl p-8 flex flex-col justify-center">
+                                <h3 className="text-2xl font-bold mb-4">Investimento</h3>
+                                <div className="mb-6">
+                                    <span className="text-4xl font-bold text-white">R$ 6.550,00</span>
+                                    <span className="text-slate-400 text-sm block mt-1">por turma fechada</span>
+                                </div>
+                                <ul className="space-y-2 mb-8 text-sm text-slate-400">
+                                    <li className="flex items-center gap-2"><Check size={16} /> Capacitação completa e prática</li>
+                                    <li className="flex items-center gap-2"><Check size={16} /> Material didático digital</li>
+                                    <li className="flex items-center gap-2"><Check size={16} /> Certificado de conclusão</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Tech & GitHub Sharing Section */}
+                <section id="tech" className="py-12 bg-slate-100 border-t border-slate-200">
+                    <div className="max-w-4xl mx-auto px-4 text-center">
+                        <div className="inline-flex items-center gap-2 text-slate-500 mb-4 bg-white px-4 py-1 rounded-full border border-slate-200 shadow-sm">
+                            <Github size={16} />
+                            <span className="text-xs font-mono uppercase tracking-wider">Distribuição Mobile & Web</span>
+                        </div>
+                        <h2 className="text-2xl font-bold text-slate-900 mb-4">Tecnologia de Compartilhamento</h2>
+                        <p className="text-slate-600 mb-8 max-w-2xl mx-auto text-sm">
+                            Esta proposta foi desenvolvida como uma aplicação HTML única (Single File Component). 
+                            Utilizando o GitHub Pages, hospedamos este arquivo para acesso instantâneo em qualquer dispositivo móvel da diretoria, sem necessidade de instalação de apps.
+                        </p>
+                        <div className="flex justify-center gap-4 text-xs font-mono text-slate-500">
+                            <span className="flex items-center gap-1 bg-white px-3 py-1 rounded border"><Smartphone size={12}/> Responsive</span>
+                            <span className="flex items-center gap-1 bg-white px-3 py-1 rounded border"><Globe size={12}/> HTML5</span>
+                            <span className="flex items-center gap-1 bg-white px-3 py-1 rounded border"><Share2 size={12}/> Shareable</span>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            {/* Footer */}
+            <footer className="bg-white border-t border-slate-200 py-8">
+                <div className="max-w-7xl mx-auto px-4 text-center">
+                    <p className="text-slate-500 text-sm">© 2025 Solução IA NoCode para Gestão Empresarial.</p>
+                </div>
+            </footer>
+        </div>
+    );
+};
+
+export default App;
